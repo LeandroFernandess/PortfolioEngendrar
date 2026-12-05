@@ -1,10 +1,7 @@
 /**
- * email.css
- * --------------------------------------------------------------------------
- * Estilos usados no corpo do e-mail enviado por /api/contact via RESEND.
- * Mantém toda a estilização do e-mail fora do JS/HTML inline do projeto
- * (requisito: nenhum CSS inline em JS ou HTML; tudo consolidado em `/assets/css`).
- * --------------------------------------------------------------------------
+ * @file email.css
+ * @summary Email body styles sent by /api/contact through Resend.
+ * @description Keeps CSS outside inline JS/HTML, per the project contract.
  */
 
 .engendrar-email {

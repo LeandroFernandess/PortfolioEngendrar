@@ -1,44 +1,7 @@
-/* layout.css — estrutura principal, header, seções e grids base */
-
-.container {
-  width: 100%;
-  max-width: 1220px;
-  margin-inline: auto;
-  padding-inline: 2rem;
-}
-
-.section {
-  padding-block: clamp(4.5rem, 8vw, 7.5rem);
-}
-
-.section-heading {
-  max-width: 760px;
-  margin-bottom: 2.5rem;
-}
-
-.section-eyebrow {
-  display: inline-block;
-  margin-bottom: 0.9rem;
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--accent-strong);
-}
-
-.section-title {
-  font-size: clamp(2rem, 4vw, 3.1rem);
-  line-height: 1.05;
-  font-weight: 750;
-  letter-spacing: -0.04em;
-}
-
-.section-intro {
-  margin-top: 1rem;
-  color: var(--fg-soft);
-  font-size: 1.05rem;
-  line-height: 1.8;
-}
+/**
+ * @file header.css
+ * @summary Fixed header, brand, primary navigation and responsive adjustments.
+ */
 
 .site-header {
   position: sticky;
@@ -151,76 +114,6 @@
   transform: scaleX(1);
 }
 
-.about {
-  background: linear-gradient(180deg, #f7f3ed 0%, #f1ece4 100%);
-}
-
-.about-content {
-  max-width: 780px;
-  font-size: 1.08rem;
-  color: var(--fg-soft);
-  line-height: 1.9;
-}
-
-.about-content p + p {
-  margin-top: 1rem;
-}
-
-.about-list {
-  margin-top: 0.8rem;
-  padding-left: 1.4rem;
-  list-style: "• ";
-}
-
-.services {
-  background: #ffffff;
-}
-
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
-}
-
-.site-footer {
-  border-top: 1px solid var(--border);
-  background: #f0ebe4;
-  padding-block: 2rem;
-}
-
-.footer-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.footer-copy {
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-
-.footer-linkedin {
-  display: inline-flex;
-  align-items: center;
-  color: var(--fg-soft);
-  transition:
-    color var(--transition),
-    transform var(--transition);
-}
-
-.footer-linkedin:hover,
-.footer-linkedin:focus-visible {
-  color: var(--fg);
-  transform: translateY(-1px);
-}
-
-.linkedin-icon {
-  width: 22px;
-  height: 22px;
-}
-
 @media (max-width: 980px) {
   .header-inner {
     grid-template-columns: 1fr;
@@ -232,17 +125,9 @@
   .site-nav {
     justify-self: center;
   }
-
-  .services-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 640px) {
-  .container {
-    padding-inline: 1.25rem;
-  }
-
   .site-nav ul {
     gap: 1rem;
     flex-wrap: wrap;
@@ -269,9 +154,5 @@
   .brand-subtitle {
     font-size: 0.58rem;
     letter-spacing: 0.34em;
-  }
-
-  .section {
-    padding-block: 4rem;
   }
 }

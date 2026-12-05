@@ -4,6 +4,7 @@ node_modules/
 # OS / editor
 .DS_Store
 *.log
+.vscode/
 
 # Environment
 .env
@@ -11,11 +12,18 @@ node_modules/
 # Vercel
 .vercel/
 
-# Playwright MCP
+# Playwright MCP / CLI
 .playwright-mcp/
+.playwright-cli/
+
+# Test runner outputs (test sources in tests/ are tracked)
+test-results/
+playwright-report/
+coverage/
 
 # Temporary
 INSTRUCTIONS.md
+NOTES.md
 opencode.jsonc
 .ai/
 AGENTS.md
@@ -27,5 +35,7 @@ assets/imgs/logo/TemplateReferencia.png
 assets/imgs/logo/engendrar-original.png
 assets/js/hero.js
 
-# Documentation
-docs/
+# Documentation (only the approved bilingual document is tracked)
+docs/*
+!docs/WEB_EXPERIENCE.md
+.vercel

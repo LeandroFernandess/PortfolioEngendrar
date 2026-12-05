@@ -1,4 +1,7 @@
-/* hero.css — home estática inspirada no template de referência */
+/**
+ * @file hero.css
+ * @summary Static hero, responsive background, benefits and first viewport.
+ */
 
 .hero-home {
   position: relative;
@@ -22,8 +25,86 @@
       rgba(12, 17, 22, 0.18) 60%,
       rgba(12, 17, 22, 0.06) 100%
     ),
-    url("../imgs/logo/TemplateBase.png") center/cover no-repeat;
+    url("../imgs/logo/hero-fallback.png") center/cover no-repeat;
   transform: scale(1.02);
+}
+
+@supports (
+  background-image: image-set(
+      url("../imgs/logo/hero-desktop.webp") type("image/webp")
+    )
+) {
+  .hero-bg {
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(12, 17, 22, 0.88) 0%,
+        rgba(12, 17, 22, 0.58) 33%,
+        rgba(12, 17, 22, 0.18) 60%,
+        rgba(12, 17, 22, 0.06) 100%
+      ),
+      image-set(
+        url("../imgs/logo/hero-desktop.webp") type("image/webp"),
+        url("../imgs/logo/hero-fallback.png") type("image/png")
+      );
+  }
+}
+
+@media (max-width: 640px) {
+  @supports (
+    background-image: image-set(
+        url("../imgs/logo/hero-mobile.webp") type("image/webp")
+      )
+  ) {
+    .hero-bg {
+      background-image:
+        linear-gradient(
+          90deg,
+          rgba(12, 17, 22, 0.88) 0%,
+          rgba(12, 17, 22, 0.58) 33%,
+          rgba(12, 17, 22, 0.18) 60%,
+          rgba(12, 17, 22, 0.06) 100%
+        ),
+        image-set(
+          url("../imgs/logo/hero-mobile.webp") type("image/webp"),
+          url("../imgs/logo/hero-fallback.png") type("image/png")
+        );
+    }
+  }
+}
+
+/* Browsers with WebP but without `image-set(..., type())` (for example older
+   WebKit) still receive the smaller asset instead of the 1.9 MB PNG fallback. */
+@supports not (
+  background-image: image-set(
+      url("../imgs/logo/hero-desktop.webp") type("image/webp")
+    )
+) {
+  .hero-bg {
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(12, 17, 22, 0.88) 0%,
+        rgba(12, 17, 22, 0.58) 33%,
+        rgba(12, 17, 22, 0.18) 60%,
+        rgba(12, 17, 22, 0.06) 100%
+      ),
+      url("../imgs/logo/hero-desktop.webp");
+  }
+
+  @media (max-width: 640px) {
+    .hero-bg {
+      background-image:
+        linear-gradient(
+          90deg,
+          rgba(12, 17, 22, 0.88) 0%,
+          rgba(12, 17, 22, 0.58) 33%,
+          rgba(12, 17, 22, 0.18) 60%,
+          rgba(12, 17, 22, 0.06) 100%
+        ),
+        url("../imgs/logo/hero-mobile.webp");
+    }
+  }
 }
 
 .hero-shade {

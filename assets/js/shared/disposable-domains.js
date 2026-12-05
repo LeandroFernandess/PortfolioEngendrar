@@ -1,8 +1,8 @@
 /**
  * @file disposable-domains.js
- * @summary Lista curada de domínios de e-mail descartáveis/temporários (D3).
- *          Usada por validate.js para rejeitar e-mails como leandro@leandro.com.
- *          Mantida localmente e sem dependências externas.
+ * @summary Curated list of disposable/temporary email domains (D3).
+ *          Used by validation.js to reject addresses such as leandro@leandro.com.
+ *          Kept locally with no external dependency.
  */
 
 export const DISPOSABLE_DOMAINS = new Set([
@@ -31,9 +31,9 @@ export const DISPOSABLE_DOMAINS = new Set([
 ]);
 
 /**
- * Verifica se o domínio de um e-mail é descartável/inválido.
- * @param {string} email E-mail completo.
- * @returns {boolean} true se o domínio está na lista descartável.
+ * Checks whether an email domain is disposable or invalid.
+ * @param {string} email Complete email address.
+ * @returns {boolean} True when the domain is in the disposable list.
  */
 export function isDisposableEmail(email) {
   const at = email.lastIndexOf("@");

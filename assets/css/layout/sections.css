@@ -1,0 +1,91 @@
+/**
+ * @file sections.css
+ * @summary Containers, section headings, about, services and base grids.
+ */
+
+.container {
+  width: 100%;
+  max-width: 1220px;
+  margin-inline: auto;
+  padding-inline: 2rem;
+}
+
+.section {
+  padding-block: clamp(4.5rem, 8vw, 7.5rem);
+}
+
+.section-heading {
+  max-width: 760px;
+  margin-bottom: 2.5rem;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  margin-bottom: 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 1.05;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+
+.section-intro {
+  margin-top: 1rem;
+  color: var(--fg-soft);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.about {
+  background: linear-gradient(180deg, #f7f3ed 0%, #f1ece4 100%);
+}
+
+.about-content {
+  max-width: 780px;
+  font-size: 1.08rem;
+  color: var(--fg-soft);
+  line-height: 1.9;
+}
+
+.about-content p + p {
+  margin-top: 1rem;
+}
+
+.about-list {
+  margin-top: 0.8rem;
+  padding-left: 1.4rem;
+  list-style: "• ";
+}
+
+.services {
+  background: #ffffff;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 980px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-inline: 1.25rem;
+  }
+
+  .section {
+    padding-block: 4rem;
+  }
+}

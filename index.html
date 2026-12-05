@@ -26,20 +26,31 @@
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" type="image/png" href="assets/imgs/logo/engendrar.png" />
+    <link
+      rel="preload"
+      as="image"
+      href="assets/imgs/logo/hero-mobile.webp"
+      type="image/webp"
+      media="(max-width: 640px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="assets/imgs/logo/hero-desktop.webp"
+      type="image/webp"
+      media="(min-width: 641px)"
+      fetchpriority="high"
+    />
 
     <!-- CSS -->
-    <link rel="stylesheet" href="assets/css/base.css" />
-    <link rel="stylesheet" href="assets/css/theme.css" />
-    <link rel="stylesheet" href="assets/css/layout.css" />
-    <link rel="stylesheet" href="assets/css/components.css" />
-    <link rel="stylesheet" href="assets/css/hero.css" />
-    <link rel="stylesheet" href="assets/css/cursor.css" />
+    <link rel="stylesheet" href="assets/css/main.css" />
 
-    <!-- Preconnect aos CDNs (GSAP + Three.js base de conhecimento) -->
+    <!-- Preconnect to CDNs (GSAP + Three.js knowledge base) -->
     <link rel="preconnect" href="https://esm.run" crossorigin />
     <link rel="preconnect" href="https://unpkg.com" crossorigin />
 
-    <!-- Import map para Three.js (resolves bare specifiers 'three' e 'three/addons/') -->
+    <!-- Import map for Three.js (resolves bare specifiers 'three' and 'three/addons/') -->
     <script type="importmap">
       {
         "imports": {
@@ -55,7 +66,11 @@
     <!-- Header / Nav -->
     <header class="site-header" id="site-header">
       <div class="container header-inner">
-        <a class="brand" href="#hero" aria-label="Engendrar — início">
+        <a
+          class="brand"
+          href="#hero"
+          aria-label="Engendrar Soluções Mecânicas — início"
+        >
           <span class="brand-copy">
             <span class="brand-title">Engendrar</span>
             <span class="brand-subtitle">Soluções Mecânicas</span>
@@ -64,14 +79,14 @@
 
         <nav class="site-nav" aria-label="Navegação principal">
           <ul>
-            <li><a href="#sobre">Sobre</a></li>
-            <li><a href="#servicos">Serviços</a></li>
-            <li><a href="#projetos">Projetos</a></li>
-            <li><a href="#contato">Contato</a></li>
+            <li><a href="#about">Sobre</a></li>
+            <li><a href="#services">Serviços</a></li>
+            <li><a href="#projects">Projetos</a></li>
+            <li><a href="#contact">Contato</a></li>
           </ul>
         </nav>
 
-        <a class="header-cta" href="#contato">
+        <a class="header-cta" href="#contact">
           <span>Solicitar orçamento</span>
           <svg
             viewBox="0 0 24 24"
@@ -182,15 +197,15 @@
         </div>
       </section>
 
-      <!-- SOBRE -->
+      <!-- ABOUT -->
       <section
-        id="sobre"
+        id="about"
         class="section about"
-        aria-labelledby="sobre-title"
+        aria-labelledby="about-title"
         data-reveal
       >
         <div class="container">
-          <h2 id="sobre-title" class="section-title">Sobre</h2>
+          <h2 id="about-title" class="section-title">Sobre</h2>
           <div class="about-content">
             <p>
               A <strong>Engendrar</strong> reúne sólida experiência em chão de
@@ -215,15 +230,15 @@
       </section>
 
       <section
-        id="servicos"
+        id="services"
         class="section services"
-        aria-labelledby="servicos-title"
+        aria-labelledby="services-title"
         data-reveal
       >
         <div class="container">
           <div class="section-heading">
             <span class="section-eyebrow">Atuação</span>
-            <h2 id="servicos-title" class="section-title">
+            <h2 id="services-title" class="section-title">
               Serviços que conectam engenharia, operação e fabricação
             </h2>
             <p class="section-intro">
@@ -258,28 +273,28 @@
         </div>
       </section>
 
-      <!-- PROJETOS (renderizado por projects.js) -->
+      <!-- PROJECTS (rendered by features/projects/index.js) -->
       <section
-        id="projetos"
+        id="projects"
         class="section projects"
-        aria-labelledby="projetos-title"
+        aria-labelledby="projects-title"
         data-reveal
       >
         <div class="container">
-          <h2 id="projetos-title" class="section-title">Projetos</h2>
+          <h2 id="projects-title" class="section-title">Projetos</h2>
           <div class="projects-grid" id="projects-grid"></div>
         </div>
       </section>
 
-      <!-- CONTATO -->
+      <!-- CONTACT -->
       <section
-        id="contato"
+        id="contact"
         class="section contact"
-        aria-labelledby="contato-title"
+        aria-labelledby="contact-title"
         data-reveal
       >
         <div class="container contact-inner">
-          <h2 id="contato-title" class="section-title">Contato</h2>
+          <h2 id="contact-title" class="section-title">Contato</h2>
           <p class="contact-lead">
             Aberto a networking, parcerias e novos desafios. Conte sobre sua
             necessidade.
@@ -397,7 +412,28 @@
       </div>
     </footer>
 
-    <!-- JS modular (ESM). GSAP via CDN (ADR-004) -->
+    <a
+      class="btn-primary contact-whatsapp-cta whatsapp-float"
+      href="/api/whatsapp"
+      aria-label="Conversar pelo WhatsApp"
+    >
+      <svg
+        class="whatsapp-float__icon"
+        viewBox="0 0 24 24"
+        width="22"
+        height="22"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          fill="currentColor"
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"
+        />
+      </svg>
+      <span>WhatsApp</span>
+    </a>
+
+    <!-- Modular JS (ESM). GSAP via CDN (ADR-004) -->
     <script type="module" src="assets/js/main.js"></script>
   </body>
 </html>

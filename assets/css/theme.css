@@ -1,4 +1,7 @@
-/* theme.css — tokens visuais da home inspirada na referência industrial */
+/**
+ * @file theme.css
+ * @summary Visual tokens, colors, typography, spacing and theme states.
+ */
 
 :root {
   color-scheme: light;
@@ -27,10 +30,4 @@
   --hero-line: rgba(255, 255, 255, 0.2);
   --hero-button-dark: #0a0a0a;
   --hero-shadow: rgba(0, 0, 0, 0.28);
-
-  --cursor-color: #2a2a30;
-  --cursor-border: #cdb38a;
-  --cursor-shadow:
-    0 0 0 3px rgba(255, 255, 255, 0.58), 0 0 6px rgba(0, 0, 0, 0.3);
-  --cursor-hub-color: #cdb38a;
 }

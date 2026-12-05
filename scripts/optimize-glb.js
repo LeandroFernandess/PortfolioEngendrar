@@ -1,31 +1,40 @@
 #!/usr/bin/env node
 /**
  * @file optimize-glb.js
- * @summary Batch-comprime arquivos .glb usando Draco via @gltf-transform/cli.
- *          Preserva os arquivos originais em uma pasta `_original`.
+ * @summary Batch-compresses .glb files with Draco through @gltf-transform/cli.
+ *          Preserves the original files in an `_original` directory.
  */
 
 const fs = require("fs");
 const path = require("path");
-const { execSync } = require("child_process");
+const { execFileSync } = require("child_process");
 
 const inputDir = path.resolve(__dirname, "../assets/imgs/glb");
 const originalDir = path.join(inputDir, "_original");
+const npxCommand = process.platform === "win32" ? "npx.cmd" : "npx";
 
 const files = fs
   .readdirSync(inputDir)
   .filter((f) => f.toLowerCase().endsWith(".glb"));
 
 if (files.length === 0) {
-  console.log("Nenhum arquivo .glb encontrado em", inputDir);
+  console.log("No .glb files found in", inputDir);
   process.exit(0);
 }
 
 fs.mkdirSync(originalDir, { recursive: true });
 
 const results = [];
+let hasFailure = false;
 
 for (const file of files) {
+  if (!file || path.basename(file) !== file) {
+    hasFailure = true;
+    console.error(`✗ Invalid file name: ${file}`);
+    results.push({ file, error: "invalid file name" });
+    continue;
+  }
+
   const inputPath = path.join(inputDir, file);
   const originalPath = path.join(originalDir, file);
 
@@ -34,8 +43,18 @@ for (const file of files) {
   const beforeSize = fs.statSync(inputPath).size;
 
   try {
-    execSync(
-      `npx gltf-transform draco "${inputPath}" "${inputPath}" --method sequential --quantize-position 14`,
+    execFileSync(
+      npxCommand,
+      [
+        "gltf-transform",
+        "draco",
+        inputPath,
+        inputPath,
+        "--method",
+        "sequential",
+        "--quantize-position",
+        "14",
+      ],
       { stdio: "inherit", cwd: path.resolve(__dirname, "..") },
     );
     const afterSize = fs.statSync(inputPath).size;
@@ -47,25 +66,28 @@ for (const file of files) {
       reduction,
     });
     console.log(
-      `✓ ${file}: ${formatBytes(beforeSize)} → ${formatBytes(afterSize)} (${reduction}% menor)`,
+      `✓ ${file}: ${formatBytes(beforeSize)} → ${formatBytes(afterSize)} (${reduction}% smaller)`,
     );
   } catch (err) {
-    console.error(`✗ Falha ao comprimir ${file}:`, err.message);
+    hasFailure = true;
+    console.error(`✗ Failed to compress ${file}:`, err.message);
     fs.copyFileSync(originalPath, inputPath);
     results.push({ file, error: err.message });
   }
 }
 
-console.log("\n=== Resumo da compressão ===");
+console.log("\n=== Compression summary ===");
 for (const r of results) {
   if (r.error) {
-    console.log(`${r.file}: ERRO - ${r.error}`);
+    console.log(`${r.file}: ERROR - ${r.error}`);
   } else {
     console.log(
-      `${r.file}: ${formatBytes(r.before)} → ${formatBytes(r.after)} (${r.reduction}% menor)`,
+      `${r.file}: ${formatBytes(r.before)} → ${formatBytes(r.after)} (${r.reduction}% smaller)`,
     );
   }
 }
+
+if (hasFailure) process.exitCode = 1;
 
 /**
  * Formats bytes into a human-readable string.

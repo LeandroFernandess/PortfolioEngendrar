@@ -1,0 +1,43 @@
+/**
+ * @file footer.css
+ * @summary Footer, social links and current year.
+ */
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: #f0ebe4;
+  padding-block: 2rem;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer-copy {
+  color: var(--fg-soft);
+  font-size: 0.92rem;
+}
+
+.footer-linkedin {
+  display: inline-flex;
+  align-items: center;
+  color: var(--fg-soft);
+  transition:
+    color var(--transition),
+    transform var(--transition);
+}
+
+.footer-linkedin:hover,
+.footer-linkedin:focus-visible {
+  color: var(--fg);
+  transform: translateY(-1px);
+}
+
+.linkedin-icon {
+  width: 22px;
+  height: 22px;
+}

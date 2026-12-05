@@ -1,0 +1,197 @@
+/**
+ * @file modal.css
+ * @summary Project modal, tabs, gallery and expanded 3D viewer.
+ */
+
+.project-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(8, 10, 12, 0.74);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.project-modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.project-modal {
+  position: relative;
+  max-width: 980px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #ffffff 0%, #f7f2eb 100%);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2);
+  transform: translateY(24px) scale(0.98);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-modal-overlay.open .project-modal {
+  transform: translateY(0) scale(1);
+}
+
+.project-modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(17, 22, 27, 0.04);
+  color: var(--fg);
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    transform var(--transition);
+}
+
+.project-modal-close:hover {
+  background: var(--hero-button-dark);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.project-modal-title {
+  font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+  line-height: 1.1;
+  font-weight: 750;
+  padding-right: 3rem;
+  margin-bottom: 1.2rem;
+  letter-spacing: -0.03em;
+}
+
+.project-modal-media {
+  margin-bottom: 1rem;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #252c34 0%, #171d23 100%);
+}
+
+.project-modal-media img,
+.project-modal-media .project-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+}
+
+.project-media-3d-lg {
+  aspect-ratio: 16 / 10;
+  min-height: 300px;
+}
+
+.project-modal-gallery {
+  display: flex;
+  gap: 8px;
+  padding: 0.35rem 0;
+  overflow-x: auto;
+  margin-bottom: 1.2rem;
+}
+
+.project-modal-gallery img {
+  width: 96px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: pointer;
+  opacity: 0.65;
+  border: 2px solid transparent;
+  transition:
+    opacity var(--transition),
+    border-color var(--transition),
+    transform var(--transition);
+}
+
+.project-modal-gallery img:hover,
+.project-modal-gallery img.active {
+  opacity: 1;
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.project-modal-desc {
+  color: var(--fg-soft);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.project-modal-details {
+  display: grid;
+  gap: 1rem;
+}
+
+.project-detail-section {
+  padding: 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.project-detail-title {
+  margin-bottom: 0.45rem;
+  color: var(--fg);
+  font-size: 0.82rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.project-modal-tabbar {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.project-modal-tab {
+  padding: 0.65rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--fg-soft);
+  font-size: 0.9rem;
+  font-weight: 650;
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    border-color var(--transition),
+    transform var(--transition);
+}
+
+.project-modal-tab:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.project-modal-tab.active {
+  background: var(--hero-button-dark);
+  color: #fff;
+  border-color: var(--hero-button-dark);
+}
+
+@media (max-width: 640px) {
+  .project-modal {
+    padding: 1.2rem;
+  }
+
+  .project-media-3d-lg {
+    min-height: 240px;
+  }
+}

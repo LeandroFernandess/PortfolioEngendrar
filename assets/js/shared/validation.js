@@ -1,17 +1,17 @@
 /**
- * @file validate.js
- * @summary Validações do formulário de contato: e-mail (D3), textarea e campos.
+ * @file validation.js
+ * @summary Contact-form validation: email (D3), textarea and required fields.
  */
 
 import { isDisposableEmail } from "./disposable-domains.js";
 
-// Regex de formato de e-mail (RFC-ish, suficiente para validação client-side).
+// Email format regex (RFC-ish, sufficient for client-side validation).
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /**
- * Valida se um e-mail é aceitável: formato + domínio + não descartável (D3).
- * @param {string} email E-mail a validar.
- * @returns {{ valid: boolean, message: string }} Resultado da validação.
+ * Validates that an email is acceptable: format + domain + not disposable (D3).
+ * @param {string} email Email to validate.
+ * @returns {{ valid: boolean, message: string }} Validation result.
  */
 export function validateEmail(email) {
   const value = (email || "").trim();
@@ -29,11 +29,11 @@ export function validateEmail(email) {
 }
 
 /**
- * Valida se um campo de texto obrigatório está preenchido e dentro do limite.
- * @param {string} value Valor do campo.
- * @param {number} max Tamanho máximo permitido.
- * @param {string} label Rótulo amigável do campo.
- * @returns {{ valid: boolean, message: string }} Resultado da validação.
+ * Validates that a required text field is filled and within the limit.
+ * @param {string} value Field value.
+ * @param {number} max Maximum allowed length.
+ * @param {string} label Human-readable field label.
+ * @returns {{ valid: boolean, message: string }} Validation result.
  */
 export function validateRequired(value, max, label) {
   const v = (value || "").trim();
@@ -47,10 +47,10 @@ export function validateRequired(value, max, label) {
 }
 
 /**
- * Atualiza o contador de um textarea.
- * @param {HTMLTextAreaElement} textarea Elemento textarea.
- * @param {HTMLElement} counter Elemento de contador.
- * @param {number} max Tamanho máximo.
+ * Updates the textarea character counter.
+ * @param {HTMLTextAreaElement} textarea Textarea element.
+ * @param {HTMLElement} counter Counter element.
+ * @param {number} max Maximum length.
  */
 export function updateCounter(textarea, counter, max) {
   const len = textarea.value.length;

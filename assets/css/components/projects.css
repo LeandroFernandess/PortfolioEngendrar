@@ -1,0 +1,222 @@
+/**
+ * @file projects.css
+ * @summary Project cards, media, 3D previews and loading states.
+ */
+
+.projects {
+  background: linear-gradient(180deg, #f6f1ea 0%, #ece6dd 100%);
+}
+
+.projects .section-heading {
+  margin-bottom: 3.4rem;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.project-card {
+  position: relative;
+  background: linear-gradient(180deg, #1a2026 0%, #11161b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.16);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition);
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 26px 54px rgba(0, 0, 0, 0.22);
+  border-color: rgba(205, 179, 138, 0.4);
+}
+
+.project-card[role="button"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.project-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(255, 255, 255, 0.1),
+      transparent 34%
+    ),
+    linear-gradient(180deg, #252c34 0%, #171d23 100%);
+}
+
+.project-media::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 44%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(7, 10, 13, 0.55) 100%
+  );
+  pointer-events: none;
+}
+
+.project-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-media-card-3d {
+  cursor: pointer;
+}
+
+.project-media-card-3d canvas,
+.project-media-3d canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.project-media-card-3d .project-no-image,
+.project-media-3d .project-no-image {
+  position: absolute;
+  inset: 0;
+}
+
+.project-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 1rem;
+  color: var(--hero-text);
+  background: rgba(17, 22, 27, 0.45);
+  backdrop-filter: blur(2px);
+  z-index: 2;
+}
+
+.project-loading__spinner {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top-color: var(--accent);
+  border-right-color: var(--accent);
+  animation: project-loading-spin 0.9s linear infinite;
+}
+
+.project-loading__text {
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.project-3d-badge {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(205, 179, 138, 0.16);
+  border: 1px solid rgba(205, 179, 138, 0.32);
+  color: var(--accent);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  z-index: 3;
+}
+
+.project-body {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  flex: 1;
+  color: var(--hero-text);
+}
+
+.project-index {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.78rem;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.project-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.project-desc {
+  color: var(--hero-text-muted);
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+.project-card-cta {
+  margin-top: auto;
+  align-self: flex-start;
+  padding: 0.72rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--hero-text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    transform var(--transition);
+}
+
+.project-card-cta:hover {
+  background: rgba(205, 179, 138, 0.12);
+  border-color: rgba(205, 179, 138, 0.38);
+  transform: translateY(-1px);
+}
+
+.project-no-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 1rem;
+  color: var(--hero-text-muted);
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+@keyframes project-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}

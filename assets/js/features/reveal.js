@@ -1,15 +1,15 @@
 /**
- * @file scroll-reveal.js
- * @summary Animações de reveal/hide das seções conforme o viewport.
- *          Implementação atual usa IntersectionObserver + GSAP, evitando
- *          warnings de scroll-linked effects no Firefox.
+ * @file reveal.js
+ * @summary Section reveal/hide animations driven by the viewport.
+ *          The current implementation uses IntersectionObserver + GSAP to
+ *          avoid Firefox scroll-linked effect warnings.
  */
 
 /**
- * Inicializa as animações de reveal de todas as seções.
+ * Initializes reveal animations for every section.
  * @returns {Promise<void>}
  */
-export async function initScrollReveal() {
+export async function initReveal() {
   const reduceMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
   ).matches;
@@ -43,6 +43,6 @@ export async function initScrollReveal() {
 
     elements.forEach((elem) => observer.observe(elem));
   } catch (err) {
-    console.warn("[scroll-reveal] GSAP indisponível, animações desativadas.", err);
+    console.warn("[reveal] GSAP unavailable; reveal animations disabled.", err);
   }
 }
