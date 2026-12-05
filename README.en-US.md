@@ -31,19 +31,98 @@ Institutional portfolio for **Engendrar**, focused on mechanical solutions, CAD 
 ├── index.html
 ├── README.md
 ├── README.en-US.md
-├── PRD.md
+├── package.json
+├── package-lock.json
 ├── vercel.json
+├── .gitignore
 ├── api/
 │   ├── contact.js
-│   └── whatsapp.js
+│   ├── whatsapp.js
+│   └── lib/
+│       ├── http.js
+│       ├── contact-validation.js
+│       └── contact-email.js
 ├── assets/
 │   ├── css/
+│   │   ├── main.css
+│   │   ├── base.css
+│   │   ├── theme.css
+│   │   ├── hero.css
+│   │   ├── email.css
+│   │   ├── layout/
+│   │   │   ├── header.css
+│   │   │   ├── sections.css
+│   │   │   └── footer.css
+│   │   └── components/
+│   │       ├── actions.css
+│   │       ├── services.css
+│   │       ├── projects.css
+│   │       ├── modal.css
+│   │       └── forms.css
 │   ├── data/
+│   │   └── projects.json
 │   ├── imgs/
+│   │   ├── glb/              # project 3D models
+│   │   ├── logo/             # hero, brand and fallback
+│   │   └── projects/         # project images
 │   └── js/
+│       ├── main.js
+│       ├── hero.js           # compatibility re-export for the optional hero
+│       ├── features/
+│       │   ├── contact/
+│       │   │   ├── index.js
+│       │   │   ├── submit.js
+│       │   │   └── validation.js
+│       │   ├── hero/
+│       │   │   ├── index.js
+│       │   │   ├── HeroScene.js
+│       │   │   ├── HeroCameraRig.js
+│       │   │   ├── HeroAnimationLoop.js
+│       │   │   ├── gear.js
+│       │   │   ├── props.js
+│       │   │   ├── background.js
+│       │   │   ├── materials.js
+│       │   │   └── palette.js
+│       │   ├── projects/
+│       │   │   ├── index.js
+│       │   │   ├── cards.js
+│       │   │   ├── details.js
+│       │   │   ├── modal.js
+│       │   │   └── preview-loader.js
+│       │   ├── viewer/
+│       │   │   ├── index.js
+│       │   │   ├── scene.js
+│       │   │   ├── controls.js
+│       │   │   ├── lifecycle.js
+│       │   │   ├── model-loader.js
+│       │   │   └── fallback.js
+│       │   └── reveal.js
+│       └── shared/
+│           ├── dom.js
+│           ├── phone.js
+│           ├── validation.js
+│           └── disposable-domains.js
+├── scripts/
+│   └── optimize-glb.js
 ├── tests/
+│   ├── anchor-compatibility.test.mjs
+│   ├── contact-api.test.mjs
+│   ├── css-manifest.test.mjs
+│   ├── dev-workflow.test.mjs
+│   ├── jsdoc-documentation.test.mjs
+│   ├── module-graph.test.mjs
+│   ├── optimize-glb.test.mjs
+│   ├── security-headers.test.mjs
+│   ├── site-smoke.test.mjs
+│   ├── web-experience-doc.test.mjs
+│   ├── whatsapp-redirect.test.mjs
+│   ├── contact-navigation-browser-check.js
+│   ├── cursor-browser-check.js
+│   ├── focus-contrast-browser-check.js
+│   ├── home-browser-regression.js
+│   └── whatsapp-browser-check.js
 └── docs/
-    └── WEB_EXPERIENCE.md
+    └── WEB_EXPERIENCE.md      # only tracked document; local reports remain ignored
 ```
 
 ## Local run
