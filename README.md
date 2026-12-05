@@ -1,193 +1,89 @@
-# Engendrar — Portfolio / Portfólio
+# Engendrar — Portfólio
 
-## PT-BR
+Português (Brasil) | [English (US)](README.en-US.md)
 
-Portfólio institucional da **Engendrar**, focado em soluções mecânicas, modelagem CAD e apresentação de projetos industriais.
+Portfólio institucional da **Engendrar**, com foco em soluções mecânicas, modelagem CAD e apresentação de projetos industriais.
 
-### Stack
+## Stack
 
-- HTML + CSS + **JavaScript Vanilla** (sem build step)
-- **Three.js** (ESM via import map) para previews 3D dos projetos e base de conhecimento do hero legado
-- **GSAP** (CDN/ESM) para animações de reveal
-- **Vercel Serverless Function** em `api/contact.js` para envio de e-mail via **Resend**
-- Deploy: **Vercel**
+- HTML, CSS e JavaScript Vanilla, sem framework de frontend ou build step.
+- Three.js via import map para os previews 3D dos projetos.
+- GSAP via CDN/ESM para animações de reveal.
+- Funções serverless da Vercel em `api/contact.js` e `api/whatsapp.js`.
+- Resend para envio do formulário de contato.
+- Deploy na Vercel.
 
-### Conceitos e recursos atuais
+## Recursos
 
-- **Homepage redesenhada com visual industrial premium**:
-  - hero estático baseado em `assets/imgs/logo/TemplateBase.png`
-  - header fixo com navegação por âncoras compensada para o offset do topo
-  - linguagem visual alinhada a `docs/TEMPLATE_REFERENCIA_GUIDE.md`
-- **Hero 3D legado preservado no projeto**:
-  - `assets/js/hero.js` permanece como base de conhecimento
-  - não é mais carregado na homepage atual
-- **Cursor dinâmico mecânico**:
-  - cursor em forma de engrenagem
-  - aparência adaptada por variáveis CSS:
-    - `--cursor-color`
-    - `--cursor-border`
-    - `--cursor-shadow`
-    - `--cursor-hub-color`
-- **Projetos com preview 3D comprimido na grade**:
-  - cards carregam modelos `.glb` com lazy loading por viewport
-  - fila com concorrência limitada para evitar carga simultânea de todos os viewers
-  - loading animado enquanto o preview 3D é inicializado
-- **Modal técnico dos projetos**:
-  - cards com resumo curto (`summary`)
-  - modal com seções separadas:
-    - `Dado técnico` (`technical`)
-    - `O que resolve` (`solves`)
-  - quando o projeto possui GLB, o modal abre por padrão em `Modelo 3D`
-  - suporte a imagens e modelos 3D por projeto
-- **Modelos GLB comprimidos com Draco**:
-  - total reduzido de `179.93 MB` para `47.64 MB`
-  - `viewer3d.js` usa `DRACOLoader`
-- **E-mail com estilo centralizado em CSS**:
-  - template usa `assets/css/email.css`
-  - CSS é lido server-side e injetado no HTML enviado pelo endpoint
+- Homepage com hero estático e identidade visual industrial.
+- Header fixo, navegação por âncoras e layout responsivo.
+- Cursor nativo do sistema, sem cursor customizado.
+- Botão flutuante de WhatsApp com ícone + texto, sempre visível.
+- Previews 3D dos projetos com carregamento por viewport, concorrência limitada e descarte ao fechar.
+- Modal técnico com dados do projeto, imagens e modelo 3D quando disponível.
+- Formulário de contato com validação no cliente e envio server-side.
+- CSS do e-mail centralizado em `assets/css/email.css`.
 
-### Estrutura
+## Estrutura
 
 ```text
 .
 ├── index.html
 ├── README.md
-├── .gitignore
+├── README.en-US.md
+├── PRD.md
+├── vercel.json
 ├── api/
-│   └── contact.js
+│   ├── contact.js
+│   └── whatsapp.js
 ├── assets/
 │   ├── css/
-│   │   ├── base.css
-│   │   ├── components.css
-│   │   ├── cursor.css
-│   │   ├── email.css
-│   │   ├── hero.css
-│   │   ├── layout.css
-│   │   └── theme.css
 │   ├── data/
-│   │   └── projects.json
 │   ├── imgs/
-│   │   ├── glb/
-│   │   ├── logo/
-│   │   └── projects/
 │   └── js/
-│       ├── cursor.js
-│       ├── form.js
-│       ├── hero.js          # legado / base de conhecimento, não carregado na home
-│       ├── main.js
-│       ├── projects.js
-│       ├── scroll-reveal.js
-│       ├── viewer3d.js
-│       └── utils/
+├── tests/
+└── docs/
+    └── WEB_EXPERIENCE.md
 ```
 
-### Como rodar localmente
+## Rodando localmente
+
+Para servir a home e as funções serverless, use o comando abaixo. Ele requer a CLI da Vercel autenticada (`vercel login`):
 
 ```bash
-python3 -m http.server 4317
-# abrir http://localhost:4317
+vercel dev --listen 127.0.0.1:4317 --yes
+# abrir http://127.0.0.1:4317
 ```
 
-### Variáveis de ambiente
+O `vercel dev` executa `/api/whatsapp` e usa o ambiente do projeto. Não use um script `npm run dev` que chame `vercel dev`: a Vercel detecta a invocação recursiva e aborta. Para apenas visualizar arquivos estáticos, sem API, ainda é possível usar `python3 -m http.server 4317`; nesse modo, o botão de WhatsApp retorna 404.
 
-Na Vercel, configure:
+## Variáveis de ambiente
 
-- `RESEND_API_KEY` — chave da API Resend
-- `EMAIL` — destinatário do formulário de contato
+Configure no ambiente local ou na Vercel:
 
----
+- `NUMERO_WHATSAPP` — número usado por `/api/whatsapp`; o endpoint remove caracteres não numéricos e exige 10 a 15 dígitos.
+- `RESEND_API_KEY` — chave da API Resend.
+- `EMAIL` — destinatário do formulário de contato.
 
-## EN
+Nunca versione `.env` nem valores reais de credenciais.
 
-Institutional portfolio for **Engendrar**, focused on mechanical solutions, CAD modeling, and industrial project presentation.
+## WhatsApp
 
-### Stack
+O botão flutuante aponta para `/api/whatsapp`. A função server-side lê `NUMERO_WHATSAPP`, monta a URL `https://wa.me/<numero>?text=...` e responde com um redirecionamento 302 na mesma aba. O número não é embutido no HTML; o site não envia mensagem automaticamente nem inclui dados do formulário na URL.
 
-- HTML + CSS + **Vanilla JavaScript** (no build step)
-- **Three.js** (ESM via import map) for project 3D previews and legacy hero knowledge
-- **GSAP** (CDN/ESM) for reveal animations
-- **Vercel Serverless Function** in `api/contact.js` for **Resend** email delivery
-- Deployment: **Vercel**
-
-### Current concepts and features
-
-- **Premium industrial homepage redesign**:
-  - static hero based on `assets/imgs/logo/TemplateBase.png`
-  - fixed header with anchor navigation offset compensation
-  - visual language aligned with `docs/TEMPLATE_REFERENCIA_GUIDE.md`
-- **Legacy procedural 3D hero preserved in the project**:
-  - `assets/js/hero.js` remains as knowledge/base code
-  - it is no longer loaded on the current homepage
-- **Mechanical custom cursor**:
-  - gear-shaped cursor
-  - appearance controlled through CSS variables:
-    - `--cursor-color`
-    - `--cursor-border`
-    - `--cursor-shadow`
-    - `--cursor-hub-color`
-- **Structured project content with inline 3D previews**:
-  - project cards render compressed `.glb` previews with viewport lazy loading
-  - controlled concurrency queue avoids loading every viewer at once
-  - animated loading state is shown before each preview is ready
-- **Project modal**:
-  - cards with short summaries (`summary`)
-  - modal split into:
-    - `Technical data` (`technical`)
-    - `What it solves` (`solves`)
-  - defaults to `Modelo 3D` when a GLB exists
-  - support for images and 3D models per project
-- **Draco-compressed GLB assets**:
-  - total reduced from `179.93 MB` to `47.64 MB`
-  - `viewer3d.js` uses `DRACOLoader`
-- **Email styling sourced from CSS**:
-  - template uses `assets/css/email.css`
-  - CSS is read server-side and injected into the outgoing HTML
-
-### Structure
-
-```text
-.
-├── index.html
-├── README.md
-├── .gitignore
-├── api/
-│   └── contact.js
-├── assets/
-│   ├── css/
-│   │   ├── base.css
-│   │   ├── components.css
-│   │   ├── cursor.css
-│   │   ├── email.css
-│   │   ├── hero.css
-│   │   ├── layout.css
-│   │   └── theme.css
-│   ├── data/
-│   │   └── projects.json
-│   ├── imgs/
-│   │   ├── glb/
-│   │   ├── logo/
-│   │   └── projects/
-│   └── js/
-│       ├── cursor.js
-│       ├── form.js
-│       ├── hero.js          # legacy knowledge, not loaded on the homepage
-│       ├── main.js
-│       ├── projects.js
-│       ├── scroll-reveal.js
-│       ├── viewer3d.js
-│       └── utils/
-```
-
-### Local run
+## Testes
 
 ```bash
-python3 -m http.server 4317
-# open http://localhost:4317
+npm test
 ```
 
-### Environment variables
+A suíte cobre smoke HTTP/HTML, contato, endpoint de WhatsApp, cabeçalhos/CSP, otimizador GLB e documentação. Os testes usam valores sintéticos, não enviam e-mail ou mensagem real e não seguem o redirecionamento do WhatsApp.
 
-Configure the following in Vercel:
+## Deploy
 
-- `RESEND_API_KEY` — Resend API key
-- `EMAIL` — contact form destination email
+A rota de deploy é a Vercel. Antes de publicar:
+
+1. Configure `NUMERO_WHATSAPP`, `RESEND_API_KEY` e `EMAIL` no ambiente correto.
+2. Valide as funções e os headers em preview.
+3. Confirme o resultado em dispositivo real e com dados de campo quando disponíveis.
+4. Publique somente com autorização explícita.
