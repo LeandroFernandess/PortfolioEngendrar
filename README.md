@@ -67,7 +67,6 @@ Portfólio institucional da **Engendrar**, com foco em soluções mecânicas, mo
 │   │   └── projects/         # imagens dos projetos
 │   └── js/
 │       ├── main.js
-│       ├── hero.js           # re-export do hero opcional
 │       ├── features/
 │       │   ├── contact/
 │       │   │   ├── index.js
@@ -114,15 +113,12 @@ Portfólio institucional da **Engendrar**, com foco em soluções mecânicas, mo
 │   ├── optimize-glb.test.mjs
 │   ├── security-headers.test.mjs
 │   ├── site-smoke.test.mjs
-│   ├── web-experience-doc.test.mjs
 │   ├── whatsapp-redirect.test.mjs
 │   ├── contact-navigation-browser-check.js
 │   ├── cursor-browser-check.js
 │   ├── focus-contrast-browser-check.js
 │   ├── home-browser-regression.js
 │   └── whatsapp-browser-check.js
-└── docs/
-    └── WEB_EXPERIENCE.md      # único documento versionado; relatórios locais ficam ignorados
 ```
 
 ## Rodando localmente

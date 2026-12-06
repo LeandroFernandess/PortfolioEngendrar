@@ -33,9 +33,7 @@ assets/imgs/glb/_original/
 assets/imgs/logo/LogoEngendrar.png
 assets/imgs/logo/TemplateReferencia.png
 assets/imgs/logo/engendrar-original.png
-assets/js/hero.js
 
-# Documentation (only the approved bilingual document is tracked)
+# Documentation (local only; ignored by Git)
 docs/*
-!docs/WEB_EXPERIENCE.md
 .vercel

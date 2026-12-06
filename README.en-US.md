@@ -67,7 +67,6 @@ Institutional portfolio for **Engendrar**, focused on mechanical solutions, CAD 
 │   │   └── projects/         # project images
 │   └── js/
 │       ├── main.js
-│       ├── hero.js           # compatibility re-export for the optional hero
 │       ├── features/
 │       │   ├── contact/
 │       │   │   ├── index.js
@@ -114,15 +113,12 @@ Institutional portfolio for **Engendrar**, focused on mechanical solutions, CAD 
 │   ├── optimize-glb.test.mjs
 │   ├── security-headers.test.mjs
 │   ├── site-smoke.test.mjs
-│   ├── web-experience-doc.test.mjs
 │   ├── whatsapp-redirect.test.mjs
 │   ├── contact-navigation-browser-check.js
 │   ├── cursor-browser-check.js
 │   ├── focus-contrast-browser-check.js
 │   ├── home-browser-regression.js
 │   └── whatsapp-browser-check.js
-└── docs/
-    └── WEB_EXPERIENCE.md      # only tracked document; local reports remain ignored
 ```
 
 ## Local run
