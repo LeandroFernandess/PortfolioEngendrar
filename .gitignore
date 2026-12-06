@@ -12,19 +12,7 @@ node_modules/
 # Vercel
 .vercel/
 
-# Playwright MCP / CLI
-.playwright-mcp/
-.playwright-cli/
-
-# Test runner outputs (test sources in tests/ are tracked)
-test-results/
-playwright-report/
-coverage/
-
 # Temporary
-INSTRUCTIONS.md
-NOTES.md
-opencode.jsonc
 .ai/
 AGENTS.md
 
