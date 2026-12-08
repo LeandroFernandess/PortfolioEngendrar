@@ -55,7 +55,7 @@ async (page) => {
     });
 
   await page.locator(".footer-linkedin").focus();
-  await page.keyboard.press("Tab");
+  await page.keyboard.press("Shift+Tab");
   const cta = await measureFocus(page.locator("a.contact-whatsapp-cta"));
   if (!String(cta.element).includes("contact-whatsapp-cta")) {
     throw new Error(

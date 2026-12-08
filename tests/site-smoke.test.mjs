@@ -122,13 +122,14 @@ test("floating WhatsApp CTA uses the server-side env-driven endpoint outside the
 
   const formStart = indexHtml.indexOf('<form id="contact-form"');
   const formEnd = indexHtml.indexOf("</form>", formStart);
-  const footerEnd = indexHtml.indexOf("</footer>");
+  const mainEnd = indexHtml.indexOf("</main>");
+  const footerStart = indexHtml.indexOf("<footer");
   assert.ok(formStart >= 0, "existing contact form should remain");
   assert.ok(formEnd > formStart, "contact form should close");
   assert.ok(cta.index > formEnd, "floating CTA should be outside the form");
   assert.ok(
-    cta.index > footerEnd,
-    "floating CTA should be rendered after the footer",
+    cta.index < mainEnd && mainEnd < footerStart,
+    "floating CTA should be the sticky tail of <main>, before the footer",
   );
 
   const componentCss = await readCssFiles([
@@ -138,7 +139,18 @@ test("floating WhatsApp CTA uses the server-side env-driven endpoint outside the
     "../assets/css/components/modal.css",
     "../assets/css/components/forms.css",
   ]);
-  assert.match(componentCss, /\.whatsapp-float\s*\{[^}]*position:\s*fixed/s);
+  assert.match(componentCss, /\.whatsapp-float\s*\{[^}]*position:\s*sticky/s);
+  assert.match(componentCss, /--whatsapp-green:\s*#25d366/i);
+
+  const baseCss = await readFile(
+    new URL("../assets/css/base.css", import.meta.url),
+    "utf8",
+  );
+  assert.doesNotMatch(
+    baseCss,
+    /body\s*\{[^}]*padding-bottom/s,
+    "body must not reserve blank space below the footer",
+  );
 });
 
 test("smoke checks make no form submissions", () => {

@@ -57,7 +57,7 @@ async (page) => {
     throw new Error("existing contact paths are missing");
 
   await page.locator(".footer-linkedin").focus();
-  await page.keyboard.press("Tab");
+  await page.keyboard.press("Shift+Tab");
   const focusedState = await page.evaluate(() => {
     const active = document.activeElement;
     const style = getComputedStyle(active);
@@ -82,9 +82,9 @@ async (page) => {
   });
   if (!focusedState.isWhatsAppLink || !focusedState.focusVisible)
     throw new Error(`keyboard focus failed: ${JSON.stringify(focusedState)}`);
-  if (focusedState.position !== "fixed")
+  if (focusedState.position !== "sticky")
     throw new Error(
-      `floating CTA is not fixed: ${JSON.stringify(focusedState)}`,
+      `floating CTA is not sticky: ${JSON.stringify(focusedState)}`,
     );
   if (focusedState.outlineStyle === "none" && focusedState.boxShadow === "none")
     throw new Error("keyboard focus indicator is missing");

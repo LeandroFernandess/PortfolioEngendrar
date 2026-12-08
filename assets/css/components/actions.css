@@ -74,15 +74,36 @@
   transform: none;
 }
 
+/*
+ * Floating WhatsApp CTA.
+ * Sticky (not fixed) as the last child of <main>: it follows the viewport
+ * bottom while scrolling and stops above the footer, with no JavaScript.
+ * The negative top margin cancels the space it would take in the flow, so
+ * it rests over the contact section's bottom padding.
+ */
 .whatsapp-float {
-  position: fixed;
-  right: max(1.25rem, env(safe-area-inset-right));
-  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  --whatsapp-green: #25d366;
+  --whatsapp-green-strong: #1da851;
+  --whatsapp-float-size: 56px;
+  --whatsapp-float-gap: max(1.25rem, env(safe-area-inset-bottom));
+
+  position: sticky;
+  bottom: var(--whatsapp-float-gap);
   z-index: 90;
+  display: flex;
+  width: fit-content;
+  min-height: var(--whatsapp-float-size);
+  margin-top: calc(-1 * (var(--whatsapp-float-size) + var(--whatsapp-float-gap)));
+  margin-bottom: var(--whatsapp-float-gap);
+  margin-left: auto;
+  margin-right: max(1.25rem, env(safe-area-inset-right));
   gap: 0.6rem;
   padding-inline: 1rem 1.25rem;
+  background: var(--whatsapp-green);
+  color: #ffffff;
   font-size: 0.95rem;
   text-decoration: none;
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
 }
 
 .whatsapp-float__icon {
@@ -91,6 +112,11 @@
 
 .whatsapp-float span {
   white-space: nowrap;
+}
+
+.whatsapp-float:hover,
+.whatsapp-float:focus-visible {
+  background: var(--whatsapp-green-strong);
 }
 
 .whatsapp-float:hover {
@@ -103,8 +129,9 @@
 
 @media (max-width: 640px) {
   .whatsapp-float {
-    right: max(1rem, env(safe-area-inset-right));
-    bottom: max(1rem, env(safe-area-inset-bottom));
+    --whatsapp-float-gap: max(1rem, env(safe-area-inset-bottom));
+
+    margin-right: max(1rem, env(safe-area-inset-right));
     padding-inline: 0.9rem 1.1rem;
   }
 }
