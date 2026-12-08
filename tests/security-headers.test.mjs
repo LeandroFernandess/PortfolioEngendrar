@@ -62,7 +62,6 @@ test("CSP report-only allows the current import map and third-party modules", ()
 
   for (const host of [
     "https://unpkg.com",
-    "https://esm.run",
     "https://cdn.jsdelivr.net",
     "https://www.gstatic.com",
   ]) {

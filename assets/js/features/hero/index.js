@@ -56,7 +56,9 @@ export async function initHero() {
   let gsap = null;
   if (!reduceMotion) {
     try {
-      gsap = await import("https://esm.run/gsap@3.13.0").then((m) => m.default);
+      gsap = await import("https://cdn.jsdelivr.net/npm/gsap@3.13.0/+esm").then(
+        (m) => m.default,
+      );
     } catch (err) {
       console.warn("[hero] GSAP unavailable:", err);
     }

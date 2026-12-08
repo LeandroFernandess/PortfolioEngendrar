@@ -73,8 +73,6 @@
   }
 }
 
-/* Browsers with WebP but without `image-set(..., type())` (for example older
-   WebKit) still receive the smaller asset instead of the 1.9 MB PNG fallback. */
 @supports not (
   background-image: image-set(
       url("../imgs/logo/hero-desktop.webp") type("image/webp")

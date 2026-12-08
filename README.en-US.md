@@ -6,7 +6,7 @@ Institutional portfolio for **Engendrar**, focused on mechanical solutions, CAD 
 
 ## Stack
 
-- HTML, CSS and Vanilla JavaScript, with no frontend framework or build step.
+- HTML, CSS and Vanilla JavaScript, with no frontend framework. There is no local build; on deploy, Vercel runs `scripts/build-css.mjs`, which flattens the `@import` chain of `main.css` into one minified stylesheet and versions its link in the HTML (the repository keeps the modules).
 - Three.js via import map for project 3D previews.
 - GSAP via CDN/ESM for reveal animations.
 - Vercel serverless functions in `api/contact.js` and `api/whatsapp.js`.
@@ -102,6 +102,7 @@ Institutional portfolio for **Engendrar**, focused on mechanical solutions, CAD 
 │           ├── validation.js
 │           └── disposable-domains.js
 ├── scripts/
+│   ├── build-css.mjs
 │   └── optimize-glb.js
 ├── tests/
 │   ├── anchor-compatibility.test.mjs
@@ -111,6 +112,7 @@ Institutional portfolio for **Engendrar**, focused on mechanical solutions, CAD 
 │   ├── jsdoc-documentation.test.mjs
 │   ├── module-graph.test.mjs
 │   ├── optimize-glb.test.mjs
+│   ├── prd-webpagetest.test.mjs
 │   ├── security-headers.test.mjs
 │   ├── site-smoke.test.mjs
 │   ├── whatsapp-redirect.test.mjs

@@ -16,7 +16,8 @@ export async function initReveal() {
   if (reduceMotion) return;
 
   try {
-    const { default: gsap } = await import("https://esm.run/gsap@3.13.0");
+    const { default: gsap } =
+      await import("https://cdn.jsdelivr.net/npm/gsap@3.13.0/+esm");
     const elements = gsap.utils.toArray("[data-reveal]");
     if (elements.length === 0) return;
 

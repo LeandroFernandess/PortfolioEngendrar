@@ -74,13 +74,6 @@
   transform: none;
 }
 
-/*
- * Floating WhatsApp CTA.
- * Sticky (not fixed) as the last child of <main>: it follows the viewport
- * bottom while scrolling and stops above the footer, with no JavaScript.
- * The negative top margin cancels the space it would take in the flow, so
- * it rests over the contact section's bottom padding.
- */
 .whatsapp-float {
   --whatsapp-green: #25d366;
   --whatsapp-green-strong: #1da851;

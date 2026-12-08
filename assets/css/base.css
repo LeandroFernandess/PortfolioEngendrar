@@ -3,7 +3,7 @@
  * @summary Reset, base typography, accessibility and document-level rules.
  */
 
-/* Simple reset */
+
 *,
 *::before,
 *::after {
@@ -115,7 +115,6 @@ img {
   scroll-margin-top: calc(var(--header-h) + 20px);
 }
 
-/* Keep the project grid's actual height available for anchor navigation. */
 #projects.section {
   content-visibility: visible;
 }
@@ -140,7 +139,6 @@ img {
   }
 }
 
-/* Accessibility skip link */
 .skip-link {
   position: absolute;
   left: -9999px;

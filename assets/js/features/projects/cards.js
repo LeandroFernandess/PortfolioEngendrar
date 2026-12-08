@@ -64,41 +64,34 @@ function buildCardMedia(project) {
 }
 
 /**
- * Builds an interactive project card.
+ * Builds a project card.
+ * The `<article>` is not interactive: its only control is the native
+ * "Ver detalhes" button, whose `::after` stretches over the whole card so any
+ * click on the card still opens the project (no nested interactive elements).
  * @param {Object} project Project data.
  * @param {(project: Object) => void} onOpen Opens the project detail view.
  * @returns {HTMLElement} Card element.
  */
 export function buildCard(project, onOpen) {
   const summary = project.summary || truncate(project.description, SHORT_LIMIT);
+  const cta = el("button", { class: "project-card-cta", type: "button" }, [
+    "Ver detalhes",
+    el("span", { class: "sr-only" }, [` do projeto ${project.title}`]),
+    el("span", { "aria-hidden": "true" }, [" →"]),
+  ]);
+  cta.addEventListener("click", () => onOpen(project));
+
   const body = el("div", { class: "project-body" }, [
     el("span", { class: "project-index" }, [
       `Projeto ${String(project.id).padStart(2, "0")}`,
     ]),
     el("h3", { class: "project-title" }, [project.title]),
     el("p", { class: "project-desc" }, [summary]),
-    el("button", { class: "project-card-cta", type: "button" }, [
-      "Ver detalhes →",
-    ]),
+    cta,
   ]);
 
-  const card = el(
-    "article",
-    {
-      class: "project-card",
-      tabindex: "0",
-      role: "button",
-      "aria-label": `Abrir detalhes do projeto ${project.title}`,
-    },
-    [buildCardMedia(project), body],
-  );
-
-  card.addEventListener("click", () => onOpen(project));
-  card.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      onOpen(project);
-    }
-  });
-  return card;
+  return el("article", { class: "project-card" }, [
+    buildCardMedia(project),
+    body,
+  ]);
 }

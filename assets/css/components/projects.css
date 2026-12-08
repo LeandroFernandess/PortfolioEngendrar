@@ -39,9 +39,15 @@
   border-color: rgba(205, 179, 138, 0.4);
 }
 
-.project-card[role="button"]:focus-visible {
+.project-card:has(.project-card-cta:focus-visible) {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
+}
+
+@supports selector(:has(*)) {
+  .project-card-cta:focus-visible {
+    outline: none;
+  }
 }
 
 .project-media {
@@ -185,14 +191,20 @@
   font-weight: 600;
   transition:
     background-color var(--transition),
-    border-color var(--transition),
-    transform var(--transition);
+    border-color var(--transition);
+}
+
+.project-card-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: 22px;
 }
 
 .project-card-cta:hover {
   background: rgba(205, 179, 138, 0.12);
   border-color: rgba(205, 179, 138, 0.38);
-  transform: translateY(-1px);
 }
 
 .project-no-image {
